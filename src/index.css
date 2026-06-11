@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: var(--accent);
+  --color-danger: #d4452e;
+
+  --radius-note: 14px;
+  --radius-chrome: 16px;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+/* ---------------------------------------------------------------------------
+   PinDrop design tokens — "Paper & Ink"
+   Four moods: Paper (light), Parchment (sepia), Ink (dark), Mist (minimal)
+--------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  --color-board: #f2efe9;
+  --color-surface: rgba(255, 255, 255, 0.78);
+  --color-surface-solid: #ffffff;
+  --color-text-primary: #211d18;
+  --color-text-muted: #8a8278;
+  --color-border: rgba(33, 29, 24, 0.1);
+  --color-border-subtle: rgba(33, 29, 24, 0.06);
+  --color-hover: rgba(33, 29, 24, 0.06);
+  --color-active: rgba(33, 29, 24, 0.1);
+  --accent: #e0543c;
+  --accent-hover: #c94530;
+  --accent-soft: rgba(224, 84, 60, 0.12);
+  --color-stack-bg: rgba(33, 29, 24, 0.035);
+  --color-grid: rgba(33, 29, 24, 0.16);
+  --color-kbd-bg: rgba(33, 29, 24, 0.05);
+  --shadow-chrome:
+    0 0 0 1px rgba(33, 29, 24, 0.06),
+    0 1px 2px rgba(33, 29, 24, 0.05),
+    0 8px 24px -8px rgba(33, 29, 24, 0.18);
+  --shadow-pop:
+    0 0 0 1px rgba(33, 29, 24, 0.06),
+    0 4px 10px -2px rgba(33, 29, 24, 0.08),
+    0 16px 40px -12px rgba(33, 29, 24, 0.25);
+  --shadow-note:
+    0 0 0 1px rgba(33, 29, 24, 0.05),
+    0 1px 1px rgba(33, 29, 24, 0.04),
+    0 4px 10px -2px rgba(33, 29, 24, 0.08),
+    0 12px 24px -10px rgba(33, 29, 24, 0.12);
+  --shadow-note-hover:
+    0 0 0 1px rgba(33, 29, 24, 0.06),
+    0 2px 3px rgba(33, 29, 24, 0.05),
+    0 10px 20px -4px rgba(33, 29, 24, 0.12),
+    0 24px 48px -12px rgba(33, 29, 24, 0.2);
+  --color-scrollbar: rgba(33, 29, 24, 0.18);
+  color-scheme: light;
+}
+
+[data-theme="sepia"] {
+  --color-board: #efe6d3;
+  --color-surface: rgba(251, 246, 235, 0.8);
+  --color-surface-solid: #faf4e8;
+  --color-text-primary: #463524;
+  --color-text-muted: #9b8568;
+  --color-border: rgba(70, 53, 36, 0.13);
+  --color-border-subtle: rgba(70, 53, 36, 0.07);
+  --color-hover: rgba(70, 53, 36, 0.07);
+  --color-active: rgba(70, 53, 36, 0.12);
+  --accent: #b95b35;
+  --accent-hover: #a04a28;
+  --accent-soft: rgba(185, 91, 53, 0.13);
+  --color-stack-bg: rgba(70, 53, 36, 0.045);
+  --color-grid: rgba(70, 53, 36, 0.18);
+  --color-kbd-bg: rgba(70, 53, 36, 0.07);
+  --shadow-chrome:
+    0 0 0 1px rgba(70, 53, 36, 0.08),
+    0 1px 2px rgba(70, 53, 36, 0.06),
+    0 8px 24px -8px rgba(70, 53, 36, 0.22);
+  --shadow-pop:
+    0 0 0 1px rgba(70, 53, 36, 0.08),
+    0 4px 10px -2px rgba(70, 53, 36, 0.1),
+    0 16px 40px -12px rgba(70, 53, 36, 0.3);
+  --shadow-note:
+    0 0 0 1px rgba(70, 53, 36, 0.06),
+    0 1px 1px rgba(70, 53, 36, 0.05),
+    0 4px 10px -2px rgba(70, 53, 36, 0.1),
+    0 12px 24px -10px rgba(70, 53, 36, 0.15);
+  --shadow-note-hover:
+    0 0 0 1px rgba(70, 53, 36, 0.07),
+    0 2px 3px rgba(70, 53, 36, 0.06),
+    0 10px 20px -4px rgba(70, 53, 36, 0.14),
+    0 24px 48px -12px rgba(70, 53, 36, 0.24);
+  --color-scrollbar: rgba(70, 53, 36, 0.22);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-board: #161412;
+  --color-surface: rgba(33, 30, 27, 0.82);
+  --color-surface-solid: #25221f;
+  --color-text-primary: #ece8e1;
+  --color-text-muted: #97907f;
+  --color-border: rgba(236, 232, 225, 0.11);
+  --color-border-subtle: rgba(236, 232, 225, 0.06);
+  --color-hover: rgba(236, 232, 225, 0.07);
+  --color-active: rgba(236, 232, 225, 0.12);
+  --accent: #ff6c4a;
+  --accent-hover: #ff8164;
+  --accent-soft: rgba(255, 108, 74, 0.16);
+  --color-stack-bg: rgba(236, 232, 225, 0.035);
+  --color-grid: rgba(236, 232, 225, 0.14);
+  --color-kbd-bg: rgba(236, 232, 225, 0.08);
+  --shadow-chrome:
+    0 0 0 1px rgba(236, 232, 225, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --shadow-pop:
+    0 0 0 1px rgba(236, 232, 225, 0.09),
+    0 4px 10px -2px rgba(0, 0, 0, 0.4),
+    0 16px 40px -12px rgba(0, 0, 0, 0.7);
+  --shadow-note:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 8px 16px -4px rgba(0, 0, 0, 0.4),
+    0 16px 32px -12px rgba(0, 0, 0, 0.5);
+  --shadow-note-hover:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 3px 6px rgba(0, 0, 0, 0.35),
+    0 14px 28px -6px rgba(0, 0, 0, 0.5),
+    0 28px 56px -12px rgba(0, 0, 0, 0.6);
+  --color-scrollbar: rgba(236, 232, 225, 0.18);
+  color-scheme: dark;
+}
+
+[data-theme="minimal"] {
+  --color-board: #fcfcfc;
+  --color-surface: rgba(255, 255, 255, 0.85);
+  --color-surface-solid: #ffffff;
+  --color-text-primary: #18181b;
+  --color-text-muted: #a1a1aa;
+  --color-border: rgba(24, 24, 27, 0.09);
+  --color-border-subtle: rgba(24, 24, 27, 0.05);
+  --color-hover: rgba(24, 24, 27, 0.05);
+  --color-active: rgba(24, 24, 27, 0.09);
+  --accent: #18181b;
+  --accent-hover: #3f3f46;
+  --accent-soft: rgba(24, 24, 27, 0.07);
+  --color-stack-bg: rgba(24, 24, 27, 0.025);
+  --color-grid: rgba(24, 24, 27, 0.1);
+  --color-kbd-bg: rgba(24, 24, 27, 0.05);
+  --shadow-chrome:
+    0 0 0 1px rgba(24, 24, 27, 0.05),
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 8px 24px -8px rgba(24, 24, 27, 0.1);
+  --shadow-pop:
+    0 0 0 1px rgba(24, 24, 27, 0.05),
+    0 4px 10px -2px rgba(24, 24, 27, 0.06),
+    0 16px 40px -12px rgba(24, 24, 27, 0.16);
+  --shadow-note:
+    0 0 0 1px rgba(24, 24, 27, 0.05),
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 6px 12px -4px rgba(24, 24, 27, 0.06);
+  --shadow-note-hover:
+    0 0 0 1px rgba(24, 24, 27, 0.06),
+    0 2px 4px rgba(24, 24, 27, 0.05),
+    0 12px 24px -6px rgba(24, 24, 27, 0.12);
+  --color-scrollbar: rgba(24, 24, 27, 0.15);
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------- */
+
+html {
+  background: var(--color-board);
+  color: var(--color-text-primary);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  background: var(--color-board);
+  color: var(--color-text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+input::selection,
+[contenteditable]::selection,
+.ProseMirror ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Text fields show focus via the caret; the ring is just noise there. */
+input:focus-visible,
+[contenteditable]:focus-visible,
+.ProseMirror:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Shared chrome primitives ------------------------------------------- */
+
+.chrome {
+  background: var(--color-surface);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--shadow-chrome);
+  border-radius: var(--radius-chrome);
+  color: var(--color-text-primary);
+}
+
+.popover {
+  background: var(--color-surface-solid);
+  box-shadow: var(--shadow-pop);
+  border-radius: 14px;
+  color: var(--color-text-primary);
+}
+
+.chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+.chrome-btn:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+.chrome-btn:active:not(:disabled) {
+  background: var(--color-active);
+  transform: scale(0.96);
+}
+.chrome-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+kbd {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: var(--color-kbd-bg);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-subtle);
+}
+
+/* --- Note paper ----------------------------------------------------------- */
+
+.note-paper {
+  background-image: linear-gradient(
+    172deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0) 38%,
+    rgba(0, 0, 0, 0.022) 100%
+  );
+  border-radius: var(--radius-note);
+}
+
+.note-actions {
+  opacity: 0;
+  transform: translateY(-1px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.note-card:hover .note-actions,
+.note-card[data-selected="true"] .note-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.note-resize {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.note-card:hover .note-resize,
+.note-card[data-selected="true"] .note-resize {
+  opacity: 0.55;
+}
+.note-resize:hover {
+  opacity: 1 !important;
+}
+
+/* `scale`/`rotate` are independent properties, so they compose with
+   framer-motion's inline `transform` instead of fighting it. */
+.note-card {
+  transition: scale 0.18s ease, rotate 0.18s ease, box-shadow 0.2s ease;
+}
+.note-card.is-dragging {
+  scale: 1.03;
+  rotate: 0.7deg;
+}
+
+[data-stack-id].is-drop-target {
+  box-shadow: 0 0 0 2px var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+/* --- Prose (Tiptap) ------------------------------------------------------- */
+
+.ProseMirror {
+  outline: none;
+  min-height: 72px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #312a22;
+  caret-color: #1d1812;
+}
+
+.ProseMirror p {
+  margin: 0 0 0.35em;
+}
+.ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.ProseMirror strong {
+  font-weight: 650;
+}
+
+.ProseMirror code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.86em;
+  background: rgba(0, 0, 0, 0.07);
+  padding: 1.5px 5px;
+  border-radius: 5px;
+}
+
+.ProseMirror mark {
+  background: rgba(255, 213, 0, 0.55);
+  border-radius: 3px;
+  padding: 0 2px;
+  box-decoration-break: clone;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+  font-size: 1.1em;
+  font-weight: 650;
+  margin: 0 0 0.35em;
+  letter-spacing: -0.01em;
+}
+
+.ProseMirror blockquote {
+  margin: 0.35em 0;
+  padding-left: 0.75em;
+  border-left: 2.5px solid rgba(0, 0, 0, 0.18);
+  opacity: 0.85;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: rgba(49, 42, 34, 0.35);
+}
+
+.ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  margin: 0.25em 0;
+  padding: 0;
+}
+.ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+.ProseMirror ul[data-type='taskList'] li > label {
+  flex-shrink: 0;
+  margin-top: 2.5px;
+}
+.ProseMirror ul[data-type='taskList'] li > div {
+  flex: 1;
+  min-width: 0;
+}
+.ProseMirror ul[data-type='taskList'] input[type='checkbox'] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4.5px;
+  border: 1.5px solid rgba(49, 42, 34, 0.4);
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.ProseMirror ul[data-type='taskList'] input[type='checkbox']:checked {
+  background: #312a22;
+  border-color: #312a22;
+}
+.ProseMirror ul[data-type='taskList'] input[type='checkbox']:checked::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div {
+  text-decoration: line-through;
+  text-decoration-color: rgba(49, 42, 34, 0.4);
+  opacity: 0.55;
+}
+
+/* --- Command palette ------------------------------------------------------ */
+
+.cmdk-item {
+  transition: background-color 0.1s ease;
+}
+.cmdk-item[data-selected='true'] {
+  background: var(--color-hover);
+}
+.cmdk-item[data-selected='true'] .cmdk-item-hint {
+  opacity: 1;
+}
+
+[cmdk-group-heading] {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  padding: 8px 12px 4px;
+}
