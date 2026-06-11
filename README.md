@@ -46,7 +46,3 @@ npm run build    # production build in dist/
 | `⌘D` | Duplicate note |
 | `Space` + drag | Pan canvas |
 | `⌘` + scroll | Zoom |
-
-## Built with
-
-[React 19](https://react.dev) · [Vite](https://vite.dev) · [Tailwind CSS v4](https://tailwindcss.com) · [Zustand](https://zustand.docs.pmnd.rs) + [zundo](https://github.com/charkour/zundo) · [Tiptap](https://tiptap.dev) · [Framer Motion](https://motion.dev) · [cmdk](https://cmdk.paco.me)
