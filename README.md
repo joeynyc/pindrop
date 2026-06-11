@@ -92,4 +92,5 @@ works — `npm run build`, then serve `dist/`.
 
 ## Original Project
 
-`/home/zerocool/projects/pindrop` — vanilla JS, 47KB single file, no build step.
+[pindrop-classic](https://github.com/joeynyc/pindrop-classic) — vanilla JS,
+47KB single file, no build step.
